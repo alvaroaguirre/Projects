@@ -16,7 +16,7 @@ function itemSvg(it, i, color) {
     for (const t of it.texts) {
       s += `<text x="${it.tx.toFixed(1)}" y="${t.y.toFixed(1)}" text-anchor="${it.anchor}" font-size="${t.size}" ` +
         `font-weight="${t.weight}" fill="${t.fill || '#fff'}" letter-spacing="${t.ls || 0}" ` +
-        `${OUTLINE} stroke-width="${(t.size * 0.12).toFixed(1)}">${esc(t.t)}</text>`;
+        `style="filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45))">${esc(t.t)}</text>`;
     }
   } else {
     let y = it.ty;
