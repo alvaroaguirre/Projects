@@ -33,3 +33,15 @@ and `.webm` (VP9 alpha, smooth edges), plus `_small.gif` (720 wide, ~5 MB) and `
 
 1080×1920, 30 fps, H.264 High / yuv420p, 8 Mbps target, silent AAC track, `+faststart`.
 Routes stay out of the story header (top 250 px) and reply bar (bottom 340 px).
+
+## 2026 year-in-runs story
+
+```bash
+./make_year_story.sh
+```
+
+15 s, 1080×1920, 30 fps, transparent background. Every 2026 run pops up somewhere on screen (orange
+route, km and pace underneath) and disappears; then the year's fastest 10K, half and marathon come in
+bigger and stay until the end. Data: `data/runs_2026.json` (runs + 2026 best efforts from Strava).
+Outputs in `out/year/`: `frames/` + `year_story_png_frames.zip` (450 transparent PNGs),
+`year_story_transparent.webm` (VP9 alpha) and `year_story_preview.mp4` (on black).
