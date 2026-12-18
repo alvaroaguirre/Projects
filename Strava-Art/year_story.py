@@ -37,7 +37,7 @@ GAP = 6
 
 # Phase 2 (finale)
 FINALE_AT = [10.2, 10.9, 11.6]          # 10K, half, marathon appear
-FINALE_LABELS = [("10K", "FASTEST 10K"), ("HALF", "FASTEST HALF"), ("MARATHON", "FASTEST MARATHON")]
+FINALE_KEYS = ["10K", "HALF", "MARATHON"]
 
 
 def fmt_time(sec):
@@ -99,7 +99,7 @@ def finale_items(runs_by_id, bests):
     row_h = (band_bot - band_top) / 3
     sq = 330
     items = []
-    for k, ((key, title), t0) in enumerate(zip(FINALE_LABELS, FINALE_AT)):
+    for k, (key, t0) in enumerate(zip(FINALE_KEYS, FINALE_AT)):
         b = bests[key]
         r = runs_by_id[b["activity_id"]]
         y = band_top + k * row_h + (row_h - sq) / 2
@@ -114,10 +114,9 @@ def finale_items(runs_by_id, bests):
             "d": d, "w": 6, "t0": t0, "t1": DURATION + 1, "big": True,
             "anchor": anchor, "tx": tx,
             "texts": [
-                {"t": title, "y": cy - 62, "size": 34, "weight": 800, "fill": ACCENT, "ls": 2},
-                {"t": fmt_time(b["seconds"]), "y": cy + 28, "size": 96, "weight": 800},
-                {"t": f'{r["distance_km"]:.1f} km · {pace_of(r)}', "y": cy + 76, "size": 30, "weight": 600},
-                {"t": f'{date:%d %b} · {r["name"]}', "y": cy + 114, "size": 24, "weight": 500, "fill": "#e6e6e6"},
+                {"t": fmt_time(b["seconds"]), "y": cy - 6, "size": 100, "weight": 800},
+                {"t": f'{r["distance_km"]:.1f} km · {pace_of(r)}', "y": cy + 46, "size": 32, "weight": 600},
+                {"t": f'{date:%d %b} · {r["name"]}', "y": cy + 86, "size": 25, "weight": 500, "fill": "#f0f0f0"},
             ],
         })
     return items

@@ -10,7 +10,7 @@ const OUTLINE = 'stroke="rgba(0,0,0,0.55)" paint-order="stroke" stroke-linejoin=
 function itemSvg(it, i, color) {
   let s = `<g id="g${i}" style="display:none">` +
     `<path id="p${i}" d="${it.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" fill="none" ` +
-    `stroke="${color}" stroke-width="${it.w}" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `stroke="${color}" stroke-width="${it.w}" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 2.5px rgba(0,0,0,0.55))"/>` +
     `<g id="t${i}" opacity="0">`;
   if (it.big) {
     for (const t of it.texts) {

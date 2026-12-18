@@ -45,3 +45,12 @@ route, km and pace underneath) and disappears; then the year's fastest 10K, half
 bigger and stay until the end. Data: `data/runs_2026.json` (runs + 2026 best efforts from Strava).
 Outputs in `out/year/`: `frames/` + `year_story_png_frames.zip` (450 transparent PNGs),
 `year_story_transparent.webm` (VP9 alpha) and `year_story_preview.mp4` (on black).
+
+### Over your own video
+
+```bash
+./make_year_story_over_video.sh path/to/video.mp4   # -> out/year/year_story_ig.mp4
+```
+
+Scales/crops the video to 1080×1920, time-stretches it (and its audio) to 15 s, darkens it slightly
+so routes and text read over bright footage, overlays the transparent frames, and encodes for Instagram.
